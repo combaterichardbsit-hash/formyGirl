@@ -81,9 +81,17 @@ footer p { font-family: "Playfair Display", serif; font-style: italic; font-size
 footer small { font-size: 8px; letter-spacing: .2em; }
 #heartsLayer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
 .floating-heart { position: absolute; bottom: -30px; color: #df7180; animation: floatUp 3.8s ease-in forwards; opacity: .8; }
+.music-toggle { position: fixed; right: 22px; bottom: 20px; z-index: 6; display: inline-flex; align-items: center; gap: 9px; padding: 12px 17px; border: 1px solid #eed9d7; border-radius: 999px; background: #fffdf2f2; color: var(--ink); font: 600 11px "DM Sans", sans-serif; letter-spacing: .02em; box-shadow: 0 8px 26px #74434a20; backdrop-filter: blur(10px); cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+.music-toggle:hover { transform: translateY(-2px); box-shadow: 0 12px 30px #74434a2b; background: white; }
+.music-toggle:focus-visible { outline: 3px solid #d95d7070; outline-offset: 3px; }
+.music-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.music-icon { color: var(--rose); font-size: 17px; line-height: 1; }
+.music-toggle[aria-pressed="true"] .music-icon { animation: musicPulse 1.2s ease-in-out infinite; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @keyframes floatUp { to { transform: translateY(-110vh) rotate(35deg); opacity: 0; } }
 @keyframes heartbeat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.18); } 24% { transform: scale(1); } 36% { transform: scale(1.12); } }
 @keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes musicPulse { 50% { transform: scale(1.2); } }
 @media (min-width: 700px) {
   .hero { padding-top: 65px; }
   .hero-photo-wrap { width: 310px; margin-top: 30px; }
@@ -99,9 +107,11 @@ footer small { font-size: 8px; letter-spacing: .2em; }
   .section-shell { width: calc(100% - 32px); }
   .photo-note { right: -35px; font-size: 12px; }
   .gallery { gap: 12px; }
+  .music-toggle { right: 13px; bottom: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery-card, .gallery-card img, .gallery-card figcaption { transition: none; }
   .gallery-card:hover { transform: none; }
   .gallery-card:hover img { transform: none; }
+  .music-toggle, .music-toggle[aria-pressed="true"] .music-icon { transition: none; animation: none; }
 }
