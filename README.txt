@@ -2,7 +2,7 @@ MONTHSARY WEBSITE
 
 1. Keep index.html, style.css, script.js, and the assets folder together.
 2. Open index.html in a browser to preview the page.
-   Tap "Play a little melody" to start or pause the original soft background music.
+   Tap "Play our tender melody" to start or pause the original soft background music.
 3. To publish it, upload the entire folder to a static host such as GitHub Pages or Netlify.
 
 Personalize:

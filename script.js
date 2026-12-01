@@ -18,7 +18,8 @@ const melodies = [
   [69, 72, 76, 72],
   [74, 71, 69, 67]
 ];
-const melodyTimings = [0.65, 2.2, 3.8, 5.15];
+const melodyTimings = [0.8, 2.8, 4.9, 6.5];
+const phraseDuration = 7.6;
 let musicContext;
 let musicGain;
 let musicTimer;
@@ -81,8 +82,8 @@ function playPadTone(frequency, startTime, duration) {
   oscillator.type = "sine";
   oscillator.frequency.value = frequency;
   envelope.gain.setValueAtTime(0.0001, startTime);
-  envelope.gain.linearRampToValueAtTime(0.1, startTime + 0.8);
-  envelope.gain.setValueAtTime(0.1, endTime - 0.9);
+  envelope.gain.linearRampToValueAtTime(0.075, startTime + 1.3);
+  envelope.gain.setValueAtTime(0.075, endTime - 1.6);
   envelope.gain.linearRampToValueAtTime(0.0001, endTime);
   oscillator.connect(envelope);
   envelope.connect(musicGain);
@@ -95,26 +96,23 @@ function playPadTone(frequency, startTime, duration) {
 }
 
 function playMelodyTone(frequency, startTime) {
-  [1, 2].forEach((partial, index) => {
-    const oscillator = musicContext.createOscillator();
-    const envelope = musicContext.createGain();
-    const peak = index === 0 ? 0.12 : 0.025;
-    const endTime = startTime + 2.1;
+  const oscillator = musicContext.createOscillator();
+  const envelope = musicContext.createGain();
+  const endTime = startTime + 2.8;
 
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency * partial;
-    envelope.gain.setValueAtTime(0.0001, startTime);
-    envelope.gain.exponentialRampToValueAtTime(peak, startTime + 0.035);
-    envelope.gain.exponentialRampToValueAtTime(0.0001, endTime);
-    oscillator.connect(envelope);
-    envelope.connect(musicGain);
-    oscillator.addEventListener("ended", () => {
-      oscillator.disconnect();
-      envelope.disconnect();
-    }, { once: true });
-    oscillator.start(startTime);
-    oscillator.stop(endTime + 0.02);
-  });
+  oscillator.type = "sine";
+  oscillator.frequency.value = frequency;
+  envelope.gain.setValueAtTime(0.0001, startTime);
+  envelope.gain.exponentialRampToValueAtTime(0.08, startTime + 0.16);
+  envelope.gain.exponentialRampToValueAtTime(0.0001, endTime);
+  oscillator.connect(envelope);
+  envelope.connect(musicGain);
+  oscillator.addEventListener("ended", () => {
+    oscillator.disconnect();
+    envelope.disconnect();
+  }, { once: true });
+  oscillator.start(startTime);
+  oscillator.stop(endTime + 0.02);
 }
 
 function midiToFrequency(note) {
@@ -125,7 +123,7 @@ function scheduleMusicPhrase() {
   const startTime = musicContext.currentTime + 0.08;
   const chord = chords[chordIndex];
 
-  chord.forEach((note) => playPadTone(midiToFrequency(note), startTime, 6.3));
+  chord.forEach((note) => playPadTone(midiToFrequency(note), startTime, phraseDuration));
   melodies[chordIndex].forEach((note, index) => {
     playMelodyTone(midiToFrequency(note), startTime + melodyTimings[index]);
   });
@@ -135,8 +133,8 @@ function scheduleMusicPhrase() {
 function updateMusicButton(isPlaying) {
   musicToggle.setAttribute("aria-pressed", String(isPlaying));
   musicToggle.setAttribute("aria-label", isPlaying ? "Pause background music" : "Play background music");
-  musicLabel.textContent = isPlaying ? "Pause our melody" : "Play a little melody";
-  musicStatus.textContent = isPlaying ? "Soft background music is playing." : "Background music paused.";
+  musicLabel.textContent = isPlaying ? "Pause our melody" : "Play our tender melody";
+  musicStatus.textContent = isPlaying ? "Soft, tender background music is playing." : "Background music paused.";
 }
 
 musicToggle.addEventListener("click", async () => {
@@ -169,7 +167,7 @@ musicToggle.addEventListener("click", async () => {
   const now = musicContext.currentTime;
   musicGain.gain.cancelScheduledValues(now);
   musicGain.gain.setValueAtTime(musicGain.gain.value, now);
-  musicGain.gain.linearRampToValueAtTime(0.28, now + 1);
+  musicGain.gain.linearRampToValueAtTime(0.22, now + 1.5);
   scheduleMusicPhrase();
-  musicTimer = setInterval(scheduleMusicPhrase, 6400);
+  musicTimer = setInterval(scheduleMusicPhrase, phraseDuration * 1000);
 });
